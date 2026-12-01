@@ -1,1 +1,24 @@
-{"schemaVersion":1,"channel":"A","latest":null,"releases":[]}
+{
+  "schemaVersion": 1,
+  "channel": "A",
+  "latest": {
+    "version": "0.1.0",
+    "versionCode": 1,
+    "apkUrl": "https://github.com/miguelcoxcaballero/inhouse-whatsapp/releases/download/v0.1.0-a/Inhouse-WhatsApp.apk",
+    "apkSha256": "a98f0e9466274c335e81c79c4f95e502929039d0322f2acdc4a75d6efcff5c6d",
+    "apkSizeBytes": 1762713,
+    "changelog": "Carpetas y chats de terceros",
+    "releasedAt": "2026-12-01T15:53:54+00:00"
+  },
+  "releases": [
+    {
+      "version": "0.1.0",
+      "versionCode": 1,
+      "apkUrl": "https://github.com/miguelcoxcaballero/inhouse-whatsapp/releases/download/v0.1.0-a/Inhouse-WhatsApp.apk",
+      "apkSha256": "a98f0e9466274c335e81c79c4f95e502929039d0322f2acdc4a75d6efcff5c6d",
+      "apkSizeBytes": 1762713,
+      "changelog": "Carpetas y chats de terceros",
+      "releasedAt": "2026-12-01T15:53:54+00:00"
+    }
+  ]
+}
