@@ -2,15 +2,24 @@
   "schemaVersion": 1,
   "channel": "A",
   "latest": {
-    "version": "0.1.0",
-    "versionCode": 1,
-    "apkUrl": "https://github.com/miguelcoxcaballero/inhouse-whatsapp/releases/download/v0.1.0-a/Inhouse-WhatsApp.apk",
-    "apkSha256": "a98f0e9466274c335e81c79c4f95e502929039d0322f2acdc4a75d6efcff5c6d",
-    "apkSizeBytes": 1762713,
-    "changelog": "Carpetas y chats de terceros",
-    "releasedAt": "2026-12-01T15:53:54+00:00"
+    "version": "0.1.1",
+    "versionCode": 2,
+    "apkUrl": "https://github.com/miguelcoxcaballero/inhouse-whatsapp/releases/download/v0.1.1-a/Inhouse-WhatsApp.apk",
+    "apkSha256": "2596932325783dfa52db6f62c9148b159ca4c8ed67af91a19366cb3b15ebb1f2",
+    "apkSizeBytes": 1758561,
+    "changelog": "Icono nuevo y permisos reducidos",
+    "releasedAt": "2026-12-01T16:08:11+00:00"
   },
   "releases": [
+    {
+      "version": "0.1.1",
+      "versionCode": 2,
+      "apkUrl": "https://github.com/miguelcoxcaballero/inhouse-whatsapp/releases/download/v0.1.1-a/Inhouse-WhatsApp.apk",
+      "apkSha256": "2596932325783dfa52db6f62c9148b159ca4c8ed67af91a19366cb3b15ebb1f2",
+      "apkSizeBytes": 1758561,
+      "changelog": "Icono nuevo y permisos reducidos",
+      "releasedAt": "2026-12-01T16:08:11+00:00"
+    },
     {
       "version": "0.1.0",
       "versionCode": 1,
