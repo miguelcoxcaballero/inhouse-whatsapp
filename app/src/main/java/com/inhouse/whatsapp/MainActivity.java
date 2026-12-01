@@ -1,19 +1,14 @@
 package com.inhouse.whatsapp;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.NotificationManager;
-import android.content.ComponentName;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
@@ -26,7 +21,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ArrayAdapter;
-import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
@@ -89,7 +83,8 @@ public final class MainActivity extends Activity {
         header.setPadding(dp(20), dp(12), dp(14), dp(12));
         TextView wordmark = label("Inhouse", 24, INK, true);
         header.addView(wordmark, weighted());
-        TextView settings = action("Ajustes", false, this::settings);
+        TextView settings = action("Actualizaciones", false, () ->
+            startActivity(new Intent(this, UpdateActivity.class).putExtra("settings", true)));
         header.addView(settings);
         root.addView(header);
         tabs = row();
@@ -103,21 +98,7 @@ public final class MainActivity extends Activity {
             String page = state.getString("provider");
             if (page != null) current = Provider.fromName(page);
         }
-        if (!openFromNotification(getIntent())) display(null);
-    }
-
-    @Override protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        openFromNotification(intent);
-    }
-
-    private boolean openFromNotification(Intent intent) {
-        String provider = intent.getStringExtra("provider");
-        if (provider == null) return false;
-        intent.removeExtra("provider");
-        current = Provider.fromName(provider);
         display(null);
-        return true;
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {
@@ -498,45 +479,6 @@ public final class MainActivity extends Activity {
         } catch (android.content.ActivityNotFoundException error) {
             Toast.makeText(this, "Android no encontró una app para abrir el enlace.", Toast.LENGTH_SHORT).show();
         }
-    }
-
-    private void settings() {
-        new AlertDialog.Builder(this).setTitle("Ajustes")
-            .setItems(new String[]{"Notificaciones", "Actualizaciones"}, (dialog, selected) -> {
-                if (selected == 0) notifications();
-                else startActivity(new Intent(this, UpdateActivity.class).putExtra("settings", true));
-            }).show();
-    }
-
-    private void notifications() {
-        var privacy = getSharedPreferences("privacy", MODE_PRIVATE);
-        var manager = getSystemService(NotificationManager.class);
-        boolean access = manager.isNotificationListenerAccessGranted(new ComponentName(this, ChatNotifications.class));
-        LinearLayout panel = form();
-        panel.addView(label("Inhouse puede mostrar copias de los avisos que reciban WhatsApp y Telegram instalados. "
-            + "El permiso de Android da acceso a las notificaciones del dispositivo. Inhouse solo procesa los avisos de estas dos apps.",
-            15, MUTED, false));
-        CheckBox mirror = new CheckBox(this);
-        mirror.setText("Mostrar notificaciones en Inhouse");
-        mirror.setChecked(ChatNotifications.enabled(this));
-        CheckBox previews = new CheckBox(this);
-        previews.setText("Mostrar texto del mensaje");
-        previews.setChecked(privacy.getBoolean("previews", false));
-        previews.setEnabled(mirror.isChecked());
-        mirror.setOnCheckedChangeListener((view, enabled) -> previews.setEnabled(enabled));
-        panel.addView(mirror);
-        panel.addView(previews);
-        panel.addView(action(access ? "Gestionar acceso de Android" : "Conceder acceso de Android", false, () ->
-            startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))));
-        new AlertDialog.Builder(this).setTitle("Notificaciones").setView(panel).setNegativeButton("Cancelar", null)
-            .setPositiveButton("Guardar", (dialog, which) -> {
-                privacy.edit().putBoolean("mirror", mirror.isChecked()).putBoolean("previews", previews.isChecked()).apply();
-                if (!mirror.isChecked()) manager.cancelAll();
-                else if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 7);
-                }
-            }).show();
     }
 
     private Spinner selector(LinearLayout form, String title, List<String> values, int index) {

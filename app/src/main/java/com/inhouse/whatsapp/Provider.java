@@ -1,32 +1,19 @@
 package com.inhouse.whatsapp;
 
 import android.net.Uri;
-import java.util.Arrays;
-import java.util.List;
 
 enum Provider {
-    WHATSAPP("WhatsApp", "https://web.whatsapp.com/", "web.whatsapp.com",
-        Arrays.asList("com.whatsapp", "com.whatsapp.w4b")),
-    TELEGRAM("Telegram", "https://web.telegram.org/k/", "web.telegram.org",
-        Arrays.asList("org.telegram.messenger", "org.telegram.messenger.web"));
+    WHATSAPP("WhatsApp", "https://web.whatsapp.com/", "web.whatsapp.com"),
+    TELEGRAM("Telegram", "https://web.telegram.org/k/", "web.telegram.org");
 
     final String label;
     final String home;
     final String host;
-    final List<String> packages;
 
-    Provider(String label, String home, String host, List<String> packages) {
+    Provider(String label, String home, String host) {
         this.label = label;
         this.home = home;
         this.host = host;
-        this.packages = packages;
-    }
-
-    static Provider forPackage(String pkg) {
-        for (Provider provider : values()) {
-            if (provider.packages.contains(pkg)) return provider;
-        }
-        return null;
     }
 
     static Provider fromName(String value) {
